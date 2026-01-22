@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>职业空窗期求职体验调查</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        .progress-bar {
+            background: #f0f0f0;
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-title {
+            font-size: 20px;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        .question-label {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1a1a2e;
+        }
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        .required {
+            color: #e74c3c;
+            margin-left: 5px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        .option input {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+        .option.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        .scale-options {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .scale-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px 10px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .scale-option:hover {
+            border-color: #667eea;
+        }
+        .scale-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .screener-error {
+            display: none;
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .confidentiality {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #666;
+        }
+        .confidentiality-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .thank-you {
+            text-align: center;
+            padding: 60px 40px;
+        }
+        .thank-you h2 {
+            font-size: 32px;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+        .thank-you p {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .thank-you .icon {
+            font-size: 64px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .scale-options {
+                flex-wrap: wrap;
+            }
+            .scale-option {
+                flex: 1 1 45%;
+            }
+            .buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 职业空窗期求职体验调查</h1>
+            <p>本问卷旨在了解有职业空窗期的求职者在找工作过程中遇到的挑战</p>
+            <p style="margin-top: 10px; font-size: 14px;">⏱️ 预计耗时：5-8 分钟 | 🔒 匿名收集，数据仅用于研究</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <form id="questionnaire" onsubmit="handleSubmit(event)">
+            <!-- Section 1: Screener -->
+            <div class="section active" id="section1">
+                <h3 class="section-title">筛选问题</h3>
+                <div class="screener-error" id="screenerError">
+                    抱歉，您不符合本次调研的目标人群。感谢您的参与！
+                </div>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">1</span>
+                        您是否曾经有过超过 6 个月的职业空窗期？<span class="required">*</span>
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectOption(this, 'Q1')">
+                            <input type="radio" name="Q1" value="A" required>
+                            <span>是，有过 6 个月以上的空窗期</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q1')">
+                            <input type="radio" name="Q1" value="B">
+                            <span>是，但空窗期在 3-6 个月之间</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q1')">
+                            <input type="radio" name="Q1" value="C">
+                            <span>否，我的职业经历是连续的</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q1')">
+                            <input type="radio" name="Q1" value="D">
+                            <span>目前正处于职业空窗期</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">2</span>
+                        您目前（或空窗期结束后）的求职状态是？<span class="required">*</span>
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectOption(this, 'Q2')">
+                            <input type="radio" name="Q2" value="A" required>
+                            <span>正在积极求职（每周投递 5 份以上简历）</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q2')">
+                            <input type="radio" name="Q2" value="B">
+                            <span>偶尔投递简历，但不太积极</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q2')">
+                            <input type="radio" name="Q2" value="C">
+                            <span>暂不打算找工作</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q2')">
+                            <input type="radio" name="Q2" value="D">
+                            <span>已经找到工作，正在适应中</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">3</span>
+                        您空窗期的主要原因是什么？（可多选）
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectMultiOption(this, 'Q3')">
+                            <input type="checkbox" name="Q3" value="A">
+                            <span>留学/深造</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q3')">
+                            <input type="checkbox" name="Q3" value="B">
+                            <span>照顾家庭/家人</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q3')">
+                            <input type="checkbox" name="Q3" value="C">
+                            <span>健康问题</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q3')">
+                            <input type="checkbox" name="Q3" value="D">
+                            <span>旅行/休息</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q3')">
+                            <input type="checkbox" name="Q3" value="E">
+                            <span>创业尝试</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q3')">
+                            <input type="checkbox" name="Q3" value="F">
+                            <span>被裁员/公司倒闭</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q3')">
+                            <input type="checkbox" name="Q3" value="G">
+                            <span>其他</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button type="button" class="btn btn-secondary" disabled>上一页</button>
+                    <button type="button" class="btn btn-primary" onclick="nextSection(1)">下一页 →</button>
+                </div>
+            </div>
+
+            <!-- Section 2: Pain Exploration -->
+            <div class="section" id="section2">
+                <h3 class="section-title">痛点探索</h3>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">4</span>
+                        在您最近一次求职中，您投递简历后收到面试邀请的比例大约是？<span class="required">*</span>
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectOption(this, 'Q4')">
+                            <input type="radio" name="Q4" value="A" required>
+                            <span>10% 以下（投递 10 份收到不到 1 个面试）</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q4')">
+                            <input type="radio" name="Q4" value="B">
+                            <span>10%-30%</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q4')">
+                            <input type="radio" name="Q4" value="C">
+                            <span>30%-50%</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q4')">
+                            <input type="radio" name="Q4" value="D">
+                            <span>50% 以上</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q4')">
+                            <input type="radio" name="Q4" value="E">
+                            <span>几乎没有收到过面试邀请</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">5</span>
+                        您认为职业空窗期对您的求职有多大影响？<span class="required">*</span>
+                    </div>
+                    <div class="scale-options">
+                        <div class="scale-option" onclick="selectScale(this, 'Q5', 1)">
+                            <div style="font-size: 24px; margin-bottom: 5px;">😌</div>
+                            <div style="font-weight: 600;">1</div>
+                            <div style="font-size: 11px;">完全没有影响</div>
+                        </div>
+                        <div class="scale-option" onclick="selectScale(this, 'Q5', 2)">
+                            <div style="font-size: 24px; margin-bottom: 5px;">🙂</div>
+                            <div style="font-weight: 600;">2</div>
+                        </div>
+                        <div class="scale-option" onclick="selectScale(this, 'Q5', 3)">
+                            <div style="font-size: 24px; margin-bottom: 5px;">😐</div>
+                            <div style="font-weight: 600;">3</div>
+                        </div>
+                        <div class="scale-option" onclick="selectScale(this, 'Q5', 4)">
+                            <div style="font-size: 24px; margin-bottom: 5px;">😟</div>
+                            <div style="font-weight: 600;">4</div>
+                        </div>
+                        <div class="scale-option" onclick="selectScale(this, 'Q5', 5)">
+                            <div style="font-size: 24px; margin-bottom: 5px;">😰</div>
+                            <div style="font-weight: 600;">5</div>
+                            <div style="font-size: 11px;">影响极大</div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="Q5" id="Q5_value" required>
+                    <div class="scale-labels">
+                        <span>1</span>
+                        <span>5</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">6</span>
+                        您在求职过程中遇到的最大挑战是什么？（可多选，最多选 3 个）<span class="required">*</span>
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectMultiOption(this, 'Q6')">
+                            <input type="checkbox" name="Q6" value="A">
+                            <span>简历投递后无回应</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q6')">
+                            <input type="checkbox" name="Q6" value="B">
+                            <span>面试中被问到空窗期，感觉尴尬</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q6')">
+                            <input type="checkbox" name="Q6" value="C">
+                            <span>不知道自己适合什么工作</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q6')">
+                            <input type="checkbox" name="Q6" value="D">
+                            <span>技能过时，跟不上市场需求</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q6')">
+                            <input type="checkbox" name="Q6" value="E">
+                            <span>人脉不足，无法获得内推机会</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q6')">
+                            <input type="checkbox" name="Q6" value="F">
+                            <span>薪资期望与市场不匹配</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q6')">
+                            <input type="checkbox" name="Q6" value="G">
+                            <span>心理压力大，焦虑/抑郁</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q6')">
+                            <input type="checkbox" name="Q6" value="H">
+                            <span>其他</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">7</span>
+                        请用您自己的话，描述一次让您感到最沮丧的求职经历（可选，最少 20 字）
+                    </div>
+                    <textarea name="Q7" placeholder="例如：投递了 50 份简历只收到 2 个面试，面试时一直被追问为什么有空窗期..."></textarea>
+                </div>
+
+                <div class="buttons">
+                    <button type="button" class="btn btn-secondary" onclick="prevSection(2)">← 上一页</button>
+                    <button type="button" class="btn btn-primary" onclick="nextSection(2)">下一页 →</button>
+                </div>
+            </div>
+
+            <!-- Section 3: Solutions -->
+            <div class="section" id="section3">
+                <h3 class="section-title">解决方案探索</h3>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">8</span>
+                        为了重返职场，您做过哪些尝试？（可多选）
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectMultiOption(this, 'Q8')">
+                            <input type="checkbox" name="Q8" value="A">
+                            <span>参加职业培训/技能课程</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q8')">
+                            <input type="checkbox" name="Q8" value="B">
+                            <span>找职业教练/顾问咨询</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q8')">
+                            <input type="checkbox" name="Q8" value="C">
+                            <span>修改简历（自己改/请人改）</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q8')">
+                            <input type="checkbox" name="Q8" value="D">
+                            <span>做兼职/自由职业积累经验</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q8')">
+                            <input type="checkbox" name="Q8" value="E">
+                            <span>建立/更新 LinkedIn 资料</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q8')">
+                            <input type="checkbox" name="Q8" value="F">
+                            <span>参加行业活动/Networking</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q8')">
+                            <input type="checkbox" name="Q8" value="G">
+                            <span>申请薪资较低的工作积累经验</span>
+                        </label>
+                        <label class="option" onclick="selectMultiOption(this, 'Q8')">
+                            <input type="checkbox" name="Q8" value="H">
+                            <span>几乎没有尝试什么</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">9</span>
+                        您曾经为求职相关服务付费吗？（如职业教练、简历修改、培训课程等）<span class="required">*</span>
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectOption(this, 'Q9')">
+                            <input type="radio" name="Q9" value="A" required>
+                            <span>是，花费超过 5000 元</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q9')">
+                            <input type="radio" name="Q9" value="B">
+                            <span>是，花费 1000-5000 元</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q9')">
+                            <input type="radio" name="Q9" value="C">
+                            <span>是，花费 1000 元以下</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q9')">
+                            <input type="radio" name="Q9" value="D">
+                            <span>否，从未为此付费</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">10</span>
+                        如果有一项服务能帮助您：① 优化简历以减少空窗期的负面影响，② 提供内推机会，③ 模拟面试培训。您愿意为这项服务付费吗？<span class="required">*</span>
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectOption(this, 'Q10')">
+                            <input type="radio" name="Q10" value="A" required>
+                            <span>愿意，愿意支付 5000 元以上</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q10')">
+                            <input type="radio" name="Q10" value="B">
+                            <span>愿意，愿意支付 2000-5000 元</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q10')">
+                            <input type="radio" name="Q10" value="C">
+                            <span>愿意，愿意支付 1000-2000 元</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q10')">
+                            <input type="radio" name="Q10" value="D">
+                            <span>愿意，但最多支付 1000 元</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q10')">
+                            <input type="radio" name="Q10" value="E">
+                            <span>不愿意，免费的可以考虑</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button type="button" class="btn btn-secondary" onclick="prevSection(3)">← 上一页</button>
+                    <button type="button" class="btn btn-primary" onclick="nextSection(3)">下一页 →</button>
+                </div>
+            </div>
+
+            <!-- Section 4: Demographics -->
+            <div class="section" id="section4">
+                <h3 class="section-title">基本信息</h3>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">11</span>
+                        您的年龄范围是？<span class="required">*</span>
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectOption(this, 'Q11')">
+                            <input type="radio" name="Q11" value="A" required>
+                            <span>22-25 岁</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q11')">
+                            <input type="radio" name="Q11" value="B">
+                            <span>26-30 岁</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q11')">
+                            <input type="radio" name="Q11" value="C">
+                            <span>31-35 岁</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q11')">
+                            <input type="radio" name="Q11" value="D">
+                            <span>36-40 岁</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q11')">
+                            <input type="radio" name="Q11" value="E">
+                            <span>40 岁以上</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">12</span>
+                        您的教育背景是？<span class="required">*</span>
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectOption(this, 'Q12')">
+                            <input type="radio" name="Q12" value="A" required>
+                            <span>大专及以下</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q12')">
+                            <input type="radio" name="Q12" value="B">
+                            <span>本科</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q12')">
+                            <input type="radio" name="Q12" value="C">
+                            <span>硕士</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q12')">
+                            <input type="radio" name="Q12" value="D">
+                            <span>博士</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">13</span>
+                        您目前所在的城市是？<span class="required">*</span>
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectOption(this, 'Q13')">
+                            <input type="radio" name="Q13" value="A" required>
+                            <span>一线城市（北京/上海/广州/深圳）</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q13')">
+                            <input type="radio" name="Q13" value="B">
+                            <span>新一线城市（杭州/成都/南京等）</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q13')">
+                            <input type="radio" name="Q13" value="C">
+                            <span>二线城市</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q13')">
+                            <input type="radio" name="Q13" value="D">
+                            <span>三线及以下城市</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q13')">
+                            <input type="radio" name="Q13" value="E">
+                            <span>海外</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-label">
+                        <span class="question-number">14</span>
+                        您从事的行业是？<span class="required">*</span>
+                    </div>
+                    <div class="options">
+                        <label class="option" onclick="selectOption(this, 'Q14')">
+                            <input type="radio" name="Q14" value="A" required>
+                            <span>科技/互联网</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q14')">
+                            <input type="radio" name="Q14" value="B">
+                            <span>金融</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q14')">
+                            <input type="radio" name="Q14" value="C">
+                            <span>教育</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q14')">
+                            <input type="radio" name="Q14" value="D">
+                            <span>媒体/创意</span>
+                        </label>
+                        <label class="option" onclick="selectOption(this, 'Q14')">
+                            <input type="radio" name="Q14" value="E">
+                            <span>其他</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button type="button" class="btn btn-secondary" onclick="prevSection(4)">← 上一页</button>
+                    <button type="submit" class="btn btn-primary">提交问卷 ✓</button>
+                </div>
+            </div>
+
+            <!-- Thank You Page -->
+            <div class="section" id="thankYou">
+                <div class="thank-you">
+                    <div class="icon">🎉</div>
+                    <h2>感谢您的参与！</h2>
+                    <p>您的回答对我们研究职业空窗期求职者的挑战非常重要。</p>
+                    <p>如果您有兴趣参与后续深度访谈（30-40分钟，报酬 $20 礼品卡），请扫码或添加微信：</p>
+                    <div style="background: #f8f9ff; padding: 30px; border-radius: 12px; margin-top: 20px;">
+                        <p style="font-weight: 600; margin-bottom: 10px;">📱 深度访谈报名</p>
+                        <p>微信：CareerResearch2026</p>
+                        <p style="font-size: 14px; color: #666; margin-top: 10px;">请注明"访谈"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="confidentiality">
+                <div class="confidentiality-icon">🔒</div>
+                <strong>隐私保护声明</strong><br>
+                本问卷采用匿名收集，所有数据仅用于学术研究和市场分析，不会对外公开或用于商业目的。
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 4;
+
+        function updateProgress() {
+            const progress = ((currentSection - 1) / totalSections) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function selectOption(element, questionName) {
+            const options = element.parentElement.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            element.querySelector('input').checked = true;
+        }
+
+        function selectMultiOption(element, questionName) {
+            element.classList.toggle('selected');
+            const checkbox = element.querySelector('input');
+            checkbox.checked = !checkbox.checked;
+        }
+
+        function selectScale(element, questionName, value) {
+            const options = element.parentElement.querySelectorAll('.scale-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById(questionName + '_value').value = value;
+        }
+
+        function validateSection(sectionNum) {
+            const section = document.getElementById('section' + sectionNum);
+            const requiredQuestions = section.querySelectorAll('[required]');
+            let isValid = true;
+            let firstInvalid = null;
+
+            // Check Q1 for screener
+            if (sectionNum === 1) {
+                const q1 = document.querySelector('input[name="Q1"]:checked');
+                const screenerError = document.getElementById('screenerError');
+                
+                if (!q1) {
+                    alert('请回答第 1 题');
+                    return false;
+                }
+                
+                // Check if Q1 is C (no career gap) - not eligible
+                if (q1 && q1.value === 'C') {
+                    screenerError.style.display = 'block';
+                    return false;
+                } else {
+                    screenerError.style.display = 'none';
+                }
+            }
+
+            requiredQuestions.forEach(q => {
+                if (q.type === 'radio' || q.type === 'checkbox') {
+                    const name = q.name;
+                    const checked = section.querySelector('input[name="' + name + '"]:checked');
+                    if (!checked) {
+                        isValid = false;
+                        if (!firstInvalid) firstInvalid = q;
+                    }
+                }
+            });
+
+            if (!isValid) {
+                alert('请回答所有必填问题');
+            }
+            return isValid;
+        }
+
+        function nextSection(fromNum) {
+            if (!validateSection(fromNum)) return;
+            
+            document.getElementById('section' + fromNum).classList.remove('active');
+            currentSection = fromNum + 1;
+            document.getElementById('section' + currentSection).classList.add('active');
+            updateProgress();
+        }
+
+        function prevSection(fromNum) {
+            document.getElementById('section' + fromNum).classList.remove('active');
+            currentSection = fromNum - 1;
+            document.getElementById('section' + currentSection).classList.add('active');
+            updateProgress();
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            if (!validateSection(4)) return;
+
+            // Collect data
+            const formData = new FormData(event.target);
+            const data = {};
+            formData.forEach((value, key) => {
+                if (data[key]) {
+                    if (!Array.isArray(data[key])) {
+                        data[key] = [data[key]];
+                    }
+                    data[key].push(value);
+                } else {
+                    data[key] = value;
+                }
+            });
+
+            data.timestamp = new Date().toISOString();
+            data.userAgent = navigator.userAgent;
+
+            // Save to localStorage (in real app, send to server)
+            const responses = JSON.parse(localStorage.getItem('painSurveyResponses') || '[]');
+            responses.push(data);
+            localStorage.setItem('painSurveyResponses', JSON.stringify(responses));
+
+            // Show thank you page
+            document.getElementById('section4').classList.remove('active');
+            document.getElementById('thankYou').classList.add('active');
+            document.getElementById('progressFill').style.width = '100%';
+
+            // Console log for verification
+            console.log('问卷已提交，数据已保存');
+            console.log('收集到的回答数量:', Object.keys(data).length);
+            console.log('完整数据:', JSON.stringify(data, null, 2));
+        }
+    </script>
+</body>
+</html>
